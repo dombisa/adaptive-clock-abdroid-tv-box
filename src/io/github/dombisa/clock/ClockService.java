@@ -6,6 +6,7 @@ import android.graphics.PixelFormat;
 import android.os.*;
 import android.view.*;
 import java.io.*;
+import java.lang.Process; // not android.os.Process
 
 public class ClockService extends Service {
     private final Handler ui = new Handler(Looper.getMainLooper());
