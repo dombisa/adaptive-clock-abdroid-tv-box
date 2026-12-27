@@ -1,0 +1,31 @@
+++ ls /usr/local/lib/android/sdk/build-tools
+++ sort -V
+++ tail -1
++ BT=/usr/local/lib/android/sdk/build-tools/37.0.0
++ '[' -f /usr/local/lib/android/sdk/platforms/android-30/android.jar ']'
++ yes
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager 'platforms;android-30'
+yes: standard output: Broken pipe
++ true
++ AJ=/usr/local/lib/android/sdk/platforms/android-30/android.jar
++ rm -rf out
++ mkdir -p out/stubs out/classes
++ javac --release 8 -encoding utf8 -cp /usr/local/lib/android/sdk/platforms/android-30/android.jar -d out/stubs stubs/android/view/CompositionSamplingListener.java
++ javac --release 8 -encoding utf8 -cp /usr/local/lib/android/sdk/platforms/android-30/android.jar:out/stubs -d out/classes src/io/github/dombisa/clock/Boot.java src/io/github/dombisa/clock/ClockService.java src/io/github/dombisa/clock/ClockView.java src/io/github/dombisa/clock/Main.java src/io/github/dombisa/clock/Sampler.java
+src/io/github/dombisa/clock/ClockService.java:14: error: reference to Process is ambiguous
+    private volatile Process sampler;
+                     ^
+  both class android.os.Process in android.os and class java.lang.Process in java.lang match
+src/io/github/dombisa/clock/ClockService.java:86: error: reference to Process is ambiguous
+    private void read(Process p, ClockView v) {
+                      ^
+  both class android.os.Process in android.os and class java.lang.Process in java.lang match
+src/io/github/dombisa/clock/ClockService.java:80: error: reference to Process is ambiguous
+            Process p = new ProcessBuilder("su", "0", "sh", "-c", cmd).redirectErrorStream(true).start();
+            ^
+  both class android.os.Process in android.os and class java.lang.Process in java.lang match
+src/io/github/dombisa/clock/ClockService.java:103: error: reference to Process is ambiguous
+        Process p = sampler;
+        ^
+  both class android.os.Process in android.os and class java.lang.Process in java.lang match
+4 errors
