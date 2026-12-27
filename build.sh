@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euxo pipefail
 BT=$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
-ls $ANDROID_HOME/platforms/android-30/android.jar || yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-30"
+[ -f $ANDROID_HOME/platforms/android-30/android.jar ] || { yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-30" >/dev/null || true; }
 AJ=$ANDROID_HOME/platforms/android-30/android.jar
 rm -rf out && mkdir -p out/stubs out/classes
 javac --release 8 -encoding utf8 -cp $AJ -d out/stubs stubs/android/view/*.java
